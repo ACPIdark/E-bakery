@@ -1,0 +1,97 @@
+<div class="form-container">
+  <h1>{{ isEditMode ? 'Edit Recipe' : 'New Recipe' }}</h1>
+
+  <!-- Error Message -->
+  <div class="error-alert" *ngIf="errorMessage">
+    <span class="error-icon">⚠️</span>
+    <span class="error-text">{{ errorMessage }}</span>
+    <button type="button" class="error-close" (click)="errorMessage = null">✕</button>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Saving recipe...</p>
+  </div>
+  
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="recipe-form" [class.disabled]="isLoading">
+    <!-- Photo Upload Section -->
+    <div class="form-group photo-group">
+      <label for="photoInput">Recipe Photo</label>
+      <div class="photo-upload-container">
+        <div class="photo-preview" *ngIf="photoPreview">
+          <img [src]="photoPreview" alt="Recipe preview" class="preview-image">
+          <button type="button" (click)="removePhoto()" class="btn-remove-photo">✕ Remove Photo</button>
+        </div>
+        <div 
+          class="photo-input-area" 
+          *ngIf="!photoPreview"
+          (click)="triggerPhotoInput()"
+        >
+          <div class="upload-icon">📸</div>
+          <p class="upload-text">Click to upload recipe photo</p>
+          <p class="upload-hint">JPG, PNG (Max 5MB)</p>
+        </div>
+        <input 
+          #photoInput
+          type="file" 
+          id="photoInput" 
+          (change)="onPhotoSelected($event)"
+          accept="image/*"
+          class="photo-input"
+        >
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="name">Recipe Name *</label>
+      <input type="text" id="name" formControlName="name" placeholder="Enter recipe name">
+      <p class="error" *ngIf="form.get('name')?.invalid && form.get('name')?.touched">
+        Name is required and must be at least 3 characters
+      </p>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description *</label>
+      <textarea id="description" formControlName="description" placeholder="Enter recipe description"></textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="servings">Servings *</label>
+        <input type="number" id="servings" formControlName="servings" min="1">
+      </div>
+      <div class="form-group">
+        <label for="prepTime">Prep Time (minutes) *</label>
+        <input type="number" id="prepTime" formControlName="prepTime" min="0">
+      </div>
+      <div class="form-group">
+        <label for="cookTime">Cook Time (minutes) *</label>
+        <input type="number" id="cookTime" formControlName="cookTime" min="0">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="ingredients">Ingredients * (one per line)</label>
+      <textarea id="ingredients" formControlName="ingredients" placeholder="Enter ingredients (one per line)"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="instructions">Instructions *</label>
+      <textarea id="instructions" formControlName="instructions" placeholder="Enter cooking instructions"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="category">Category</label>
+      <input type="text" id="category" formControlName="category" placeholder="e.g., Dessert, Main Course">
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-primary" [disabled]="!form.valid || isLoading">
+        <span *ngIf="!isLoading">{{ isEditMode ? 'Update Recipe' : 'Save Recipe' }}</span>
+        <span *ngIf="isLoading">Saving...</span>
+      </button>
+      <button type="button" (click)="onCancel()" class="btn-secondary" [disabled]="isLoading">Cancel</button>
+    </div>
+  </form>
+</div>

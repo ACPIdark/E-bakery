@@ -1,0 +1,17 @@
+com\recette\controller\AuthController.class
+com\recette\exception\UserAlreadyExistsException.class
+com\recette\service\RecetteService.class
+com\recette\exception\UnauthorizedException.class
+com\recette\dto\AuthRequest.class
+com\recette\repository\RecetteRepository.class
+com\recette\exception\InvalidCredentialsException.class
+com\recette\config\SecurityConfig.class
+com\recette\repository\UserRepository.class
+com\recette\entity\Recette.class
+com\recette\dto\AuthResponse.class
+com\recette\GestionRecetteApplication.class
+com\recette\service\AuthService.class
+com\recette\config\WebConfig.class
+com\recette\entity\User.class
+com\recette\exception\RecipeNotFoundException.class
+com\recette\controller\RecetteController.class

@@ -1,0 +1,111 @@
+<div class="modal-backdrop" *ngIf="isOpen" (click)="onBackdropClick($event)">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <!-- Header -->
+      <div class="modal-header">
+        <h2>➕ Add New Recipe</h2>
+        <button class="modal-close" (click)="close()">✕</button>
+      </div>
+
+      <!-- Error Alert -->
+      <div class="error-alert" *ngIf="errorMessage">
+        <span class="error-icon">⚠️</span>
+        <span class="error-text">{{ errorMessage }}</span>
+      </div>
+
+      <!-- Loading Overlay -->
+      <div class="loading-overlay" *ngIf="isLoading">
+        <div class="spinner"></div>
+        <p>Saving recipe...</p>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body" [class.disabled]="isLoading">
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="recipe-form">
+          
+          <!-- Photo Upload Section -->
+          <div class="form-group photo-group">
+            <label for="photoInput">Recipe Photo</label>
+            <div class="photo-upload-container">
+              <div class="photo-preview" *ngIf="photoPreview">
+                <img [src]="photoPreview" alt="Recipe preview" class="preview-image">
+                <button type="button" (click)="removePhoto()" class="btn-remove-photo">✕ Remove</button>
+              </div>
+              <div 
+                class="photo-input-area" 
+                *ngIf="!photoPreview"
+                (click)="triggerPhotoInput()"
+              >
+                <div class="upload-icon">📸</div>
+                <p class="upload-text">Click to upload photo</p>
+              </div>
+              <input 
+                #photoInput
+                type="file" 
+                id="photoInput" 
+                (change)="onPhotoSelected($event)"
+                accept="image/*"
+                class="photo-input"
+              >
+            </div>
+          </div>
+
+          <!-- Name -->
+          <div class="form-group">
+            <label for="name">Recipe Name *</label>
+            <input type="text" id="name" formControlName="name" placeholder="Enter recipe name">
+          </div>
+
+          <!-- Description -->
+          <div class="form-group">
+            <label for="description">Description *</label>
+            <textarea id="description" formControlName="description" placeholder="Enter recipe description"></textarea>
+          </div>
+
+          <!-- Servings, Prep Time, Cook Time -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="servings">Servings *</label>
+              <input type="number" id="servings" formControlName="servings" min="1">
+            </div>
+            <div class="form-group">
+              <label for="prepTime">Prep Time (min) *</label>
+              <input type="number" id="prepTime" formControlName="prepTime" min="0">
+            </div>
+            <div class="form-group">
+              <label for="cookTime">Cook Time (min) *</label>
+              <input type="number" id="cookTime" formControlName="cookTime" min="0">
+            </div>
+          </div>
+
+          <!-- Ingredients -->
+          <div class="form-group">
+            <label for="ingredients">Ingredients * (one per line)</label>
+            <textarea id="ingredients" formControlName="ingredients" placeholder="Enter ingredients (one per line)"></textarea>
+          </div>
+
+          <!-- Instructions -->
+          <div class="form-group">
+            <label for="instructions">Instructions *</label>
+            <textarea id="instructions" formControlName="instructions" placeholder="Enter cooking instructions"></textarea>
+          </div>
+
+          <!-- Category -->
+          <div class="form-group">
+            <label for="category">Category *</label>
+            <input type="text" id="category" formControlName="category" placeholder="e.g., Dessert, Main Course">
+          </div>
+        </form>
+      </div>
+
+      <!-- Footer -->
+      <div class="modal-footer">
+        <button type="button" (click)="close()" class="btn-secondary" [disabled]="isLoading">Cancel</button>
+        <button type="button" (click)="onSubmit()" class="btn-primary" [disabled]="!form.valid || isLoading">
+          <span *ngIf="!isLoading">Add Recipe</span>
+          <span *ngIf="isLoading">Saving...</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

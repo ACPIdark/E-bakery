@@ -1,0 +1,59 @@
+<div class="recipes-container">
+  <div class="recipes-header">
+    <div class="header-content">
+      <h1>🍽️ Our Recipes</h1>
+      <p class="header-subtitle">Explore delicious recipes</p>
+    </div>
+    <button *ngIf="isAuthenticated$ | async" (click)="openAddRecipeModal()" class="btn-primary">
+      ➕ Add New Recipe
+    </button>
+  </div>
+  
+  <div class="recipes-grid" *ngIf="(recipes$ | async) as recipes">
+    <div *ngIf="recipes.length === 0" class="no-recipes">
+      <p>📭 No recipes found yet. Come back soon!</p>
+    </div>
+    
+    <ng-container *ngFor="let recipe of recipes">
+      <div class="recipe-card" *ngIf="recipe.id">
+        <div class="recipe-card-image" *ngIf="recipe.photo">
+          <img [src]="recipe.photo" [alt]="recipe.name" class="card-image">
+        </div>
+        <div class="recipe-card-image" *ngIf="!recipe.photo" class="no-image">
+          <span class="no-image-icon">🍽️</span>
+        </div>
+        
+        <div class="recipe-card-content">
+          <h3>{{ recipe.name }}</h3>
+          <p>{{ recipe.description }}</p>
+          <p class="meta">⏱️ Prep: {{ recipe.prepTime }}min | 🍳 Cook: {{ recipe.cookTime }}min</p>
+          
+          <div class="actions">
+            <button (click)="onView(recipe.id)" class="btn-view">👁️ View</button>
+            
+            <button 
+              *ngIf="isAuthenticated$ | async" 
+              (click)="onEdit(recipe.id)" 
+              class="btn-edit">
+              ✏️ Edit
+            </button>
+            
+            <button 
+              *ngIf="isAuthenticated$ | async" 
+              (click)="onDelete(recipe.id)" 
+              class="btn-delete">
+              🗑️ Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>
+
+<!-- Add Recipe Modal -->
+<app-recipe-modal 
+  [isOpen]="isModalOpen"
+  (onClose)="closeModal()"
+  (onSuccess)="onRecipeAdded()">
+</app-recipe-modal>

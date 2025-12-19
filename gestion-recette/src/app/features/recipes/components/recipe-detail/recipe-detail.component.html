@@ -1,0 +1,111 @@
+<div class="detail-wrapper" *ngIf="recipe">
+  <div class="detail-header">
+    <button (click)="onBack()" class="btn-back">← Back to Recipes</button>
+  </div>
+
+  <div class="detail-container">
+    <!-- Recipe Photo Section -->
+    <div class="recipe-photo-section" *ngIf="recipe.photo">
+      <img [src]="recipe.photo" [alt]="recipe.name" class="detail-image">
+    </div>
+
+    <!-- Recipe Title Section -->
+    <div class="recipe-title-section">
+      <div class="title-content">
+        <h1>{{ recipe.name }}</h1>
+        <p class="description">{{ recipe.description }}</p>
+        <div class="category-badge" *ngIf="recipe.category">
+          <span>{{ recipe.category }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Info Cards -->
+    <div class="quick-info">
+      <div class="info-card">
+        <div class="info-icon">👥</div>
+        <div class="info-content">
+          <p class="info-label">Servings</p>
+          <p class="info-value">{{ recipe.servings }}</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">⏱️</div>
+        <div class="info-content">
+          <p class="info-label">Prep Time</p>
+          <p class="info-value">{{ recipe.prepTime }} min</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">🍳</div>
+        <div class="info-content">
+          <p class="info-label">Cook Time</p>
+          <p class="info-value">{{ recipe.cookTime }} min</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">⏰</div>
+        <div class="info-content">
+          <p class="info-label">Total Time</p>
+          <p class="info-value">{{ totalTime }} min</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="content-grid">
+      <!-- Ingredients Section -->
+      <div class="section ingredients-section">
+        <div class="section-header">
+          <h2>🥘 Ingredients</h2>
+          <p class="section-subtitle">For {{ recipe.servings }} servings</p>
+        </div>
+        <div class="ingredients-list">
+          <div class="ingredient-item" *ngFor="let ingredient of recipe.ingredients">
+            <input type="checkbox" class="ingredient-checkbox">
+            <span class="ingredient-text">{{ ingredient }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instructions Section -->
+      <div class="section instructions-section">
+        <div class="section-header">
+          <h2>👨‍🍳 Instructions</h2>
+          <p class="section-subtitle">Step by step</p>
+        </div>
+        <div class="instructions-content">
+          <p class="instructions-text">{{ recipe.instructions }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons - Only show for authenticated users -->
+    <div class="action-buttons" *ngIf="isAuthenticated$ | async">
+      <button (click)="onEdit()" class="btn-primary btn-large">
+        ✏️ Edit Recipe
+      </button>
+      <button (click)="onPrint()" class="btn-secondary btn-large">
+        🖨️ Print Recipe
+      </button>
+      <button (click)="onDelete()" class="btn-danger btn-large">
+        🗑️ Delete Recipe
+      </button>
+    </div>
+
+    <!-- Guest View - Print button only -->
+    <div class="guest-actions" *ngIf="!(isAuthenticated$ | async)">
+      <button (click)="onPrint()" class="btn-secondary btn-large">
+        🖨️ Print Recipe
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="no-recipe" *ngIf="!recipe">
+  <p>Recipe not found. Please try again.</p>
+  <button (click)="onBack()" class="btn-primary">Back to Recipes</button>
+</div>

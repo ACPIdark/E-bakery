@@ -1,0 +1,44 @@
+<nav class="navbar">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/recipes">🍳 RecipeHub</a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/recipes" routerLinkActive="active" 
+             [routerLinkActiveOptions]="{exact: true}">
+            All Recipes
+          </a>
+        </li>
+
+        <li class="nav-item" *ngIf="!isAuthenticated">
+          <a class="nav-link" routerLink="/login" routerLinkActive="active">
+            🔐 Login
+          </a>
+        </li>
+
+        <li class="nav-item" *ngIf="!isAuthenticated">
+          <a class="nav-link" routerLink="/signup" routerLinkActive="active">
+            📝 Sign Up
+          </a>
+        </li>
+
+        <li class="nav-item" *ngIf="isAuthenticated">
+          <a class="nav-link" routerLink="/recipes/add" routerLinkActive="active">
+            ➕ New Recipe
+          </a>
+        </li>
+
+        <li class="nav-item" *ngIf="isAuthenticated">
+          <button class="nav-link btn-link" (click)="logout()">
+            🚪 Logout
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
